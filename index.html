@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Workshop Booking</title>
+
+  <style>
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Arial, sans-serif;
+      background-color: #f4f4f4;
+      color: #333;
+    }
+
+    /* NAVBAR */
+    nav {
+      background-color: #4a90d9;
+      padding: 15px 30px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    nav .logo {
+      color: white;
+      font-size: 22px;
+      font-weight: bold;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 20px;
+    }
+
+    nav ul li a {
+      color: white;
+      text-decoration: none;
+      font-size: 15px;
+    }
+
+    nav ul li a:hover {
+      text-decoration: underline;
+    }
+
+    /* HERO */
+    .hero {
+      background-color: #4a90d9;
+      color: white;
+      text-align: center;
+      padding: 60px 20px;
+    }
+
+    .hero h1 {
+      font-size: 36px;
+      margin-bottom: 15px;
+    }
+
+    .hero p {
+      font-size: 16px;
+      margin-bottom: 25px;
+    }
+
+    .hero a {
+      background-color: white;
+      color: #4a90d9;
+      padding: 12px 28px;
+      border-radius: 6px;
+      text-decoration: none;
+      font-weight: bold;
+      font-size: 15px;
+    }
+
+    .hero a:hover {
+      background-color: #e0f0ff;
+    }
+
+    /* SECTION TITLES */
+    .section-title {
+      text-align: center;
+      padding: 40px 20px 10px;
+      font-size: 26px;
+      color: #333;
+    }
+
+    .section-subtitle {
+      text-align: center;
+      color: #777;
+      margin-bottom: 30px;
+      font-size: 15px;
+    }
+
+    /* WORKSHOP CARDS */
+    #workshops {
+      padding: 10px 30px 50px;
+    }
+
+    .cards {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+      justify-content: center;
+    }
+
+    .card {
+      background-color: white;
+      border-radius: 10px;
+      padding: 20px;
+      width: 280px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+
+    .card .icon {
+      font-size: 36px;
+      margin-bottom: 10px;
+    }
+
+    .card h3 {
+      font-size: 18px;
+      margin-bottom: 6px;
+      color: #333;
+    }
+
+    .card .instructor {
+      font-size: 13px;
+      color: #888;
+      margin-bottom: 8px;
+    }
+
+    .card p {
+      font-size: 14px;
+      color: #555;
+      margin-bottom: 12px;
+      line-height: 1.5;
+    }
+
+    .card .details {
+      font-size: 13px;
+      color: #444;
+      margin-bottom: 14px;
+    }
+
+    .card .details span {
+      display: inline-block;
+      margin-right: 10px;
+    }
+
+    .card button {
+      background-color: #4a90d9;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 14px;
+      width: 100%;
+    }
+
+    .card button:hover {
+      background-color: #357abd;
+    }
+
+    /* HOW IT WORKS */
+    #how {
+      background-color: #e8f4ff;
+      padding: 50px 30px;
+      text-align: center;
+    }
+
+    .steps {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 30px;
+      margin-top: 30px;
+    }
+
+    .step {
+      background-color: white;
+      border-radius: 10px;
+      padding: 25px 20px;
+      width: 220px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+    }
+
+    .step .number {
+      font-size: 30px;
+      font-weight: bold;
+      color: #4a90d9;
+      margin-bottom: 10px;
+    }
+
+    .step h4 {
+      font-size: 16px;
+      margin-bottom: 8px;
+      color: #333;
+    }
+
+    .step p {
+      font-size: 14px;
+      color: #666;
+      line-height: 1.5;
+    }
+
+    /* BOOKING FORM */
+    #booking {
+      padding: 50px 20px;
+      max-width: 550px;
+      margin: 0 auto;
+    }
+
+    #booking form {
+      background-color: white;
+      padding: 30px;
+      border-radius: 10px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+    }
+
+    #booking form label {
+      display: block;
+      font-size: 14px;
+      font-weight: bold;
+      margin-bottom: 5px;
+      color: #444;
+    }
+
+    #booking form input,
+    #booking form select {
+      width: 100%;
+      padding: 10px;
+      margin-bottom: 16px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      font-size: 14px;
+    }
+
+    #booking form input:focus,
+    #booking form select:focus {
+      border-color: #4a90d9;
+      outline: none;
+    }
+
+    #booking form button {
+      background-color: #4a90d9;
+      color: white;
+      border: none;
+      padding: 12px;
+      border-radius: 6px;
+      font-size: 15px;
+      width: 100%;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    #booking form button:hover {
+      background-color: #357abd;
+    }
+
+    #confirmation {
+      display: none;
+      background-color: #d4edda;
+      color: #155724;
+      border: 1px solid #c3e6cb;
+      padding: 15px;
+      border-radius: 6px;
+      margin-top: 15px;
+      text-align: center;
+      font-size: 15px;
+    }
+
+
+
+    /* FOOTER */
+    footer {
+      background-color: #333;
+      color: #aaa;
+      text-align: center;
+      padding: 20px;
+      font-size: 14px;
+    }
+
+    footer span {
+      color: white;
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 600px) {
+      nav ul { gap: 12px; }
+      .hero h1 { font-size: 26px; }
+      .card { width: 100%; }
+      .step { width: 100%; }
+    }
+
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <nav>
+    <div class="logo">📚 WorkshopHub</div>
+    <ul>
+      <li><a href="#workshops">Workshops</a></li>
+      <li><a href="#how">How It Works</a></li>
+      <li><a href="#booking">Book Now</a></li>
+    </ul>
+  </nav>
+
+
+
+
+    <!-- HERO -->
+    <section class="hero">
+      <h1>Learn Something New Today!</h1>
+      <p>Browse and book hands-on workshops in coding, art, and more.</p>
+      <a href="#workshops">See All Workshops</a>
+    </section>
+
+    <!-- WORKSHOPS -->
+    <section id="workshops">
+      <h2 class="section-title">Our Workshops</h2>
+
+      <div class="cards">
+
+        <div class="card">
+          <div class="icon">💻</div>
+          <h3>Python for Beginners</h3>
+          <p class="instructor">👤 Dr. Alan Grant</p>
+          <p>Learn the basics of Python programming with fun exercises. No experience needed!</p>
+          <div class="details">
+            <span>⏱ 3 Hours</span>
+            <span>💰 $49</span>
+            <span>🪑 12 seats</span>
+          </div>
+          <button onclick="selectWorkshop('Python for Beginners')">Book This Workshop</button>
+        </div>
+
+        <div class="card">
+          <div class="icon">🏺</div>
+          <h3>Pottery & Clay Sculpting</h3>
+          <p class="instructor">👤 Maria Rossi</p>
+          <p>Shape and mold your own clay pieces. Take home what you make!</p>
+          <div class="details">
+            <span>⏱ 4 Hours</span>
+            <span>💰 $65</span>
+            <span>🪑 8 seats</span>
+          </div>
+          <button onclick="selectWorkshop('Pottery & Clay Sculpting')">Book This Workshop</button>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- HOW IT WORKS -->
+    <section id="how">
+      <h2 class="section-title">How It Works</h2>
+      <p class="section-subtitle">Just 3 simple steps to book your spot.</p>
+
+      <div class="steps">
+        <div class="step">
+          <div class="number">1</div>
+          <h4>Browse Workshops</h4>
+          <p>Look through our list and find a workshop that interests you.</p>
+        </div>
+        <div class="step">
+          <div class="number">2</div>
+          <h4>Fill the Form</h4>
+          <p>Enter your name, email, workshop choice, and preferred date.</p>
+        </div>
+        <div class="step">
+          <div class="number">3</div>
+          <h4>Show Up & Enjoy!</h4>
+          <p>You're all set! Just arrive on time and enjoy the experience.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- BOOKING FORM -->
+    <section id="booking">
+      <h2 class="section-title">Book a Workshop</h2>
+      <p class="section-subtitle">Fill in the form below to reserve your spot.</p>
+
+      <form id="booking-form" onsubmit="submitBooking(event)">
+
+        <label for="name">Your Name</label>
+        <input type="text" id="name" placeholder="e.g. Jane Doe" required />
+
+        <label for="email">Email Address</label>
+        <input type="email" id="email" placeholder="e.g. jane@email.com" required />
+
+        <label for="workshop">Choose a Workshop</label>
+        <select id="workshop" required>
+          <option value="">-- Select a Workshop --</option>
+          <option>Python for Beginners</option>
+          <option>Pottery & Clay Sculpting</option>
+        </select>
+
+        <label for="date">Preferred Date</label>
+        <input type="date" id="date" required />
+
+        <label for="seats">Number of Seats</label>
+        <select id="seats">
+          <option value="1">1 Seat</option>
+          <option value="2">2 Seats</option>
+          <option value="3">3 Seats</option>
+          <option value="4">4 Seats</option>
+        </select>
+
+        <button type="submit">Confirm My Booking ✅</button>
+
+        <div id="confirmation">
+          🎉 Booking confirmed! We'll see you at the workshop, <strong id="conf-name"></strong>!
+        </div>
+
+      </form>
+    </section>
+
+
+
+
+  <!-- FOOTER -->
+  <footer>
+    <p>© 2025 <span>WorkshopHub</span> — Made with ❤️ for curious learners.</p>
+  </footer>
+
+
+  <script>
+
+    // pre-fill the workshop dropdown and scroll to the form
+    function selectWorkshop(workshopName) {
+      document.getElementById('workshop').value = workshopName;
+      document.getElementById('booking').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    // handle form submit
+    function submitBooking(event) {
+      event.preventDefault();
+
+      var userName = document.getElementById('name').value;
+      document.getElementById('conf-name').textContent = userName;
+      document.getElementById('confirmation').style.display = 'block';
+
+      setTimeout(function() {
+        document.getElementById('booking-form').reset();
+        document.getElementById('confirmation').style.display = 'none';
+      }, 4000);
+    }
+
+  </script>
+
+</body>
+</html>
